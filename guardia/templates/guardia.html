@@ -1,0 +1,118 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Guardia - Wearable Technology</title>
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8fbff;
+    }
+    .hero {
+      background: url('{% static 'guardia_banner.png' %}') center/cover no-repeat;
+      height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+      position: relative;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 123, 255, 0.6);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+    .section-title {
+      font-size: 2rem;
+      font-weight: 600;
+      color: #007bff;
+      margin-bottom: 20px;
+    }
+    .how-card {
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      transition: transform 0.2s;
+    }
+    .how-card:hover {
+      transform: translateY(-5px);
+    }
+    .contact-info i {
+      color: #007bff;
+      margin-right: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Billboard -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="display-4 font-weight-bold">Introducing Guardia</h1>
+      <p class="lead">A next-generation wearable technology for safety and peace of mind.</p>
+    </div>
+  </section>
+
+  <!-- About Guardia -->
+  <section class="py-5">
+    <div class="container text-center">
+      <h2 class="section-title">About Guardia</h2>
+      <p class="text-muted mx-auto" style="max-width: 700px;">
+        Guardia is a cutting-edge wearable designed to protect and assist individuals in critical moments. 
+        With built-in sensors, smart connectivity, and a sleek design, Guardia empowers users by providing 
+        real-time alerts, location tracking, and health monitoring when they need it most.
+      </p>
+    </div>
+  </section>
+
+  <!-- How it Works -->
+  <section class="py-5 bg-light">
+    <div class="container">
+      <h2 class="section-title text-center">How it Works</h2>
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <div class="card how-card p-4 text-center">
+            <h5 class="font-weight-bold">Step 1</h5>
+            <p>Wear Guardia on your wrist or belt — lightweight and comfortable for everyday use.</p>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="card how-card p-4 text-center">
+            <h5 class="font-weight-bold">Step 2</h5>
+            <p>Guardia continuously monitors your environment and vital signals with precision sensors.</p>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="card how-card p-4 text-center">
+            <h5 class="font-weight-bold">Step 3</h5>
+            <p>In case of emergencies, Guardia automatically sends alerts to trusted contacts and services.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Information -->
+  <section class="py-5">
+    <div class="container text-center">
+      <h2 class="section-title">Contact Us</h2>
+      <p class="mb-4">We’d love to hear from you. Reach us anytime:</p>
+      <div class="contact-info">
+        <p><i class="fas fa-envelope"></i> info@guardia-tech.com</p>
+        <p><i class="fas fa-phone"></i> +63 912 345 6789</p>
+        <p><i class="fas fa-map-marker-alt"></i> 123 Innovation Street, Manila, Philippines</p>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://kit.fontawesome.com/a076d05399.js"></script>
+</body>
+</html>

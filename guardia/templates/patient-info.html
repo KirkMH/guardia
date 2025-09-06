@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Patient Information | GUARDIA</title>
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f8fbff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .card {
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .card-header {
+      background-color: #007bff;
+      color: white;
+      font-weight: 600;
+      border-top-left-radius: 12px;
+      border-top-right-radius: 12px;
+    }
+    .profile-photo {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid #007bff;
+      margin-bottom: 15px;
+    }
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #007bff;
+      margin-bottom: 10px;
+    }
+    .info-item {
+      margin-bottom: 8px;
+    }
+    .info-label {
+      font-weight: 600;
+      color: #495057;
+    }
+    .info-value {
+      color: #343a40;
+    }
+    @media (max-width: 576px) {
+        .profile-photo {
+          width: 90px;
+          height: 90px;
+        }
+    }
+      
+  </style>
+</head>
+<body>
+
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+
+      <!-- Profile Card -->
+      <div class="card mb-4">
+        <div class="card-body text-center">
+          <img src="{{ patient.photo.url }}" alt="Patient Photo" class="profile-photo">
+          <h4 class="mt-2">{{ patient.name }}</h4>
+          <p class="mb-1 text-muted">{{ patient.full_sex }} | {{ patient.age }} years old</p>
+          <p class="text-muted">Blood Type: {{ patient.blood_type }}</p>
+        </div>
+      </div>
+
+      <!-- Address -->
+      <div class="card mb-4">
+        <div class="card-header">
+            Address
+            <a href="{{ patient.google_map_search_url }}" target="_blank" class="btn btn-outline-light btn-sm float-right">View on Google Maps</a>
+        </div>
+        <div class="card-body">
+          <p class="info-item"><span class="info-label">Street:</span> <span class="info-value">{{ patient.address_line_1 }}</span></p>
+          <p class="info-item"><span class="info-label">Apartment:</span> <span class="info-value">{{ patient.address_line_2 }}</span></p>
+          <p class="info-item"><span class="info-label">City:</span> <span class="info-value">{{ patient.city }}</span></p>
+          <p class="info-item"><span class="info-label">Province:</span> <span class="info-value">{{ patient.province }}</span></p>
+          <p class="info-item"><span class="info-label">Zip Code:</span> <span class="info-value">{{ patient.zip_code }}</span></p>
+        </div>
+      </div>
+
+      <!-- Emergency Contacts -->
+      <div class="card mb-4">
+        <div class="card-header">Emergency Contacts</div>
+        <div class="card-body">
+          <div class="mb-3">
+            <div class="section-title">Primary Contact</div>
+            <p class="info-item"><span class="info-label">Name:</span> <span class="info-value">{{ patient.emergency_contact_name }}</span></p>
+            <p class="info-item"><span class="info-label">Phone:</span> <a href="tel:+639123456789" class="info-value">{{ patient.emergency_contact_phone }}</a></p>
+            <p class="info-item"><span class="info-label">Relationship:</span> <span class="info-value">{{ patient.emergency_contact_relationship }}</span></p>
+          </div>
+          <div>
+            <div class="section-title">Alternate Contact</div>
+            <p class="info-item"><span class="info-label">Name:</span> <span class="info-value">{{ patient.alt_emergency_contact_name }}</span></p>
+            <p class="info-item"><span class="info-label">Phone:</span> <a href="tel:+639123456789" class="info-value">{{ patient.alt_emergency_contact_phone }}</a></p>
+            <p class="info-item"><span class="info-label">Relationship:</span> <span class="info-value">{{ patient.alt_emergency_contact_relationship }}</span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Medical Info -->
+      <div class="card mb-4">
+        <div class="card-header">Medical Information</div>
+        <div class="card-body">
+          <p class="info-item"><span class="info-label">Diseases:</span> <span class="info-value">{{ patient.diseases }}</span></p>
+          <p class="info-item"><span class="info-label">Allergies:</span> <span class="info-value">{{ patient.allergies }}</span></p>
+          <p class="info-item"><span class="info-label">Medications:</span> <span class="info-value">{{ patient.medications }}</span></p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

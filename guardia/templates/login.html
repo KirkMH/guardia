@@ -1,0 +1,98 @@
+{% load static form_tags %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guardia | Login</title>
+
+  <!-- Google Font: Source Sans Pro -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="icon" href="{% static 'img/logo.png' %}">
+
+  <style>
+    .login-box {
+      width: 500px;
+      margin: 0 auto;
+      margin-top: 100px;
+    }
+    .login-box-msg {
+      font-size: 16pt;
+      align-items: center;
+      text-align: center;
+    }
+    .login-box .card {
+      border-radius: 12px;
+    }
+    .login-box .card-header {
+      background-color: #007bff;
+      color: white;
+      font-weight: 600;
+      border-top-left-radius: 12px;
+      border-top-right-radius: 12px;
+    }
+    .login-box .card-body {
+      padding: 20px;
+    }
+    .login-box .card-body .form-group {
+      margin-bottom: 15px;
+    }
+    .login-box .card-body .form-group .form-control {
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body class="hold-transition login-page">
+<div class="login-box">
+  <!-- /.login-logo -->
+  <div class="card card-warning">
+    <div class="card-header">
+      <div class="container">
+        <div class="row">
+          <div class="col-sm-4 col-md-4 col-lg-4 text-center text-sm-left">
+            <img src="{% static 'img/logo.png' %}" alt="Guardia Logo" width="100px">
+          </div>
+          <div class="col-sm-1 col-md-1 col-lg-1">
+          </div>
+          <div class="col-sm-7 col-md-7 col-lg-7 text-center text-sm-left">
+            <b style="font-size: 24pt;">Guardia</b><br>
+            <span style="font-size: 14pt;">A Wearable QR-Code Identification and Assistance Device for Wandering Individuals</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+        
+  <div class="login-box-msg">
+    <h3>Administrator's Login</h3>
+    Sign in to start your session
+  </div>
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+        {% include 'form.html' %}
+        <div class="row">
+        <div class="col-8">
+        </div>
+        <!-- /.col -->
+        <div class="col-4">
+            <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+        </div>
+        <!-- /.col -->
+        </div>
+    </form>
+    </div>
+    <!-- /.card-body -->
+  </div>
+  <!-- /.card -->
+</div>
+<!-- /.login-box -->  
+
+{% block js %}
+{% endblock js %}
+  
+</body>
+</html>
