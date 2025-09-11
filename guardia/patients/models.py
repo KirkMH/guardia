@@ -1,7 +1,6 @@
 from django.db import models
 from datetime import datetime
 from django.utils.translation import gettext_lazy as _
-from django.contrib import admin
 
 SEX_CHOICES = (
     ('M', _('Male')),
@@ -93,21 +92,24 @@ class Patient(models.Model):
         max_length=20,
         choices=RELATIONSHIP_CHOICES
     )
-    diseases = models.CharField(
+    diseases = models.TextField(
         verbose_name=_("Diseases"),
-        max_length=250
     )
     blood_type = models.CharField(
         max_length=3, 
         choices=BLOOD_TYPE_CHOICES
     )
-    allergies = models.CharField(
+    allergies = models.TextField(
         verbose_name=_("Allergies"),
-        max_length=250
     )
-    medications = models.CharField(
+    medications = models.TextField(
         verbose_name=_("Medications"),
-        max_length=250
+    )
+    patient_url = models.CharField(
+        max_length=200, 
+        blank=True, 
+        null=True,
+        help_text="Auto-generated link to patient's profile"
     )
     
     
@@ -135,6 +137,3 @@ class Patient(models.Model):
     @property
     def google_map_search_url(self):
         return f"https://www.google.com/maps/search/?api=1&query={self.google_map_search_key}"
-
-
-admin.site.register(Patient)    

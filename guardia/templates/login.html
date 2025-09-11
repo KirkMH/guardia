@@ -10,9 +10,12 @@
   <!-- Google Font: Source Sans Pro -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
   <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="icon" href="{% static 'img/logo.png' %}">
+  <link rel="icon" href="{% static 'guardia-logo.png' %}">
 
   <style>
+    body {
+      background-color: #3B82F6;
+    }
     .login-box {
       width: 500px;
       margin: 0 auto;
@@ -27,7 +30,7 @@
       border-radius: 12px;
     }
     .login-box .card-header {
-      background-color: #007bff;
+      background-color:rgb(228, 228, 228);
       color: white;
       font-weight: 600;
       border-top-left-radius: 12px;
@@ -47,18 +50,18 @@
 <body class="hold-transition login-page">
 <div class="login-box">
   <!-- /.login-logo -->
-  <div class="card card-warning">
+  <div class="card card-primary">
     <div class="card-header">
       <div class="container">
         <div class="row">
-          <div class="col-sm-4 col-md-4 col-lg-4 text-center text-sm-left">
-            <img src="{% static 'img/logo.png' %}" alt="Guardia Logo" width="100px">
+          <div class="col-sm-3 col-md-3 col-lg-3 text-center text-sm-left">
+            <img src="{% static 'guardia-logo.png' %}" alt="Guardia Logo" width="130px">
           </div>
           <div class="col-sm-1 col-md-1 col-lg-1">
           </div>
-          <div class="col-sm-7 col-md-7 col-lg-7 text-center text-sm-left">
+          <div class="col-sm-8 col-md-8 col-lg-8 text-center text-sm-left text-dark">
             <b style="font-size: 24pt;">Guardia</b><br>
-            <span style="font-size: 14pt;">A Wearable QR-Code Identification and Assistance Device for Wandering Individuals</span>
+            <span style="font-size: 12pt;">A Wearable QR-Code Identification and Assistance Device for Wandering Individuals</span>
           </div>
         </div>
       </div>

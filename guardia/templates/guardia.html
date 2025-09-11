@@ -3,32 +3,78 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Guardia - Wearable Technology</title>
+  <title>Guardia - Wearable QR Code Identification</title>
+  <link rel="icon" href="{% static 'guardia-logo.png' %}" type="image/png">
   <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
   <style>
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       background-color: #f8fbff;
     }
-    .hero {
-      background: url('{% static 'guardia_banner.png' %}') center/cover no-repeat;
-      height: 70vh;
+    
+    .billboard {
+      position: relative;
+      height: 100vh;
+      background: url("{% static 'guardia_banner.png' %}") no-repeat center center/cover;
+      color: #fff;
+    }
+    
+    .billboard .overlay {
+      background: rgba(0, 0, 0, 0.5);
+      height: 100%;
       display: flex;
+      flex-direction: column;
+    }
+    
+    .navbar {
+      display: flex;
+      justify-content: space-between;
       align-items: center;
+      padding: 20px 40px;
+      color: #fff;
+    }
+    
+    .nav-links a {
+      margin-left: 20px;
+      color: #fff;
+      text-decoration: none;
+    }
+    
+    .btn-signin {
+      padding: 8px 16px;
+      border: 1px solid #fff;
+      border-radius: 20px;
+      transition: background 0.3s, color 0.3s;
+    }
+    
+    .btn-signin:hover {
+      background: #fff;
+      color: #000;
+    }
+    
+    .billboard-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
       justify-content: center;
-      color: white;
+      align-items: center;
       text-align: center;
-      position: relative;
+      padding: 0 20px;
     }
-    .hero::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(0, 123, 255, 0.6);
+    
+    .billboard-content h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
     }
-    .hero-content {
-      position: relative;
-      z-index: 2;
+    
+    .billboard-content p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+    }
+    
+    .billboard-img {
+      max-width: 400px;
+      margin-top: 20px;
     }
     .section-title {
       font-size: 2rem;
@@ -52,23 +98,44 @@
   </style>
 </head>
 <body>
+  <!-- Billboard with Navigation -->
+  <header class="billboard">
+    <div class="overlay">
+      <!-- Navigation -->
+      <nav class="navbar">
+        <div class="container">
+          <div class="logo">
+            <img style="width: 50px; height: 50px;" src="{% static 'guardia-logo.png' %}" alt="Guardia">
+            <b>Guardia</b>
+          </div>
+          <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#contact">Contact</a>
+            <a href="/login" class="btn-signin">Sign In</a>
+          </div>
+        </div>
+      </nav>
 
-  <!-- Hero Billboard -->
-  <section class="hero">
-    <div class="hero-content">
-      <h1 class="display-4 font-weight-bold">Introducing Guardia</h1>
-      <p class="lead">A next-generation wearable technology for safety and peace of mind.</p>
+      <!-- Billboard Content -->
+      <div class="billboard-content">
+        <h1>Guardia: A Wearable QR-Code Identification and Assistance Device for Wandering Individuals</h1>
+        <p>Keep your loved ones safe, connected, and close — because no one should ever feel lost.</p>
+      </div>
     </div>
-  </section>
+  </header>
 
   <!-- About Guardia -->
   <section class="py-5">
     <div class="container text-center">
       <h2 class="section-title">About Guardia</h2>
-      <p class="text-muted mx-auto" style="max-width: 700px;">
-        Guardia is a cutting-edge wearable designed to protect and assist individuals in critical moments. 
-        With built-in sensors, smart connectivity, and a sleek design, Guardia empowers users by providing 
-        real-time alerts, location tracking, and health monitoring when they need it most.
+      <p class="text-muted mx-auto" style="max-width: 710px;">
+        GUARDIA is a wearable QR coded device designed to protect individuals prone to wandering, 
+        such as those with cognitive impairments and psychological disorder. 
+        By combining QR identification with navigation features, GUARDIA helps first responders 
+        and the caregivers ensure the safety of your loved ones. It is also lightweight, easy to wear, 
+        and designed for daily use without causing discomfort. 
+        GUARDIA provides peace of mind by bridging the gap between technology and caregiving.
       </p>
     </div>
   </section>
@@ -81,19 +148,19 @@
         <div class="col-md-4 mb-4">
           <div class="card how-card p-4 text-center">
             <h5 class="font-weight-bold">Step 1</h5>
-            <p>Wear Guardia on your wrist or belt — lightweight and comfortable for everyday use.</p>
+            <p>Each GUARDIA tag has a unique QR code that can be scanned using any smartphone.</p>
           </div>
         </div>
         <div class="col-md-4 mb-4">
           <div class="card how-card p-4 text-center">
             <h5 class="font-weight-bold">Step 2</h5>
-            <p>Guardia continuously monitors your environment and vital signals with precision sensors.</p>
+            <p>Once the tag is scanned, it displays the wearer's or the patient's essential details and provides the route to their home through a secure website.</p>
           </div>
         </div>
         <div class="col-md-4 mb-4">
           <div class="card how-card p-4 text-center">
             <h5 class="font-weight-bold">Step 3</h5>
-            <p>In case of emergencies, Guardia automatically sends alerts to trusted contacts and services.</p>
+            <p> Through the website, caregivers and first responders will be able to determine the patient's name, phone number, and their medication.</p>
           </div>
         </div>
       </div>
@@ -104,11 +171,11 @@
   <section class="py-5">
     <div class="container text-center">
       <h2 class="section-title">Contact Us</h2>
-      <p class="mb-4">We’d love to hear from you. Reach us anytime:</p>
+      <p class="mb-4">We'd love to hear from you. Reach us anytime:</p>
       <div class="contact-info">
-        <p><i class="fas fa-envelope"></i> info@guardia-tech.com</p>
-        <p><i class="fas fa-phone"></i> +63 912 345 6789</p>
-        <p><i class="fas fa-map-marker-alt"></i> 123 Innovation Street, Manila, Philippines</p>
+        <p><i class="fas fa-envelope"></i> <a href="mailto:guardiawearable@gmail.com">guardiawearable@gmail.com</a></p>
+        <p><i class="fas fa-phone"></i> <a href="tel:+639076328464">0907 632 8464</a></p>
+        <p><i class="fas fa-map-marker-alt"></i> Kalibo, Aklan, Philippines</p>
       </div>
     </div>
   </section>

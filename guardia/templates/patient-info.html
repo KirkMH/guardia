@@ -1,8 +1,10 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Patient Information | GUARDIA</title>
+  <title>Patient Information | Guardia - Wearable QR Code Identification</title>
+  <link rel="icon" href="{% static 'guardia-logo.png' %}" type="image/png">
   <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
   <style>
     body {
@@ -108,9 +110,9 @@
       <div class="card mb-4">
         <div class="card-header">Medical Information</div>
         <div class="card-body">
-          <p class="info-item"><span class="info-label">Diseases:</span> <span class="info-value">{{ patient.diseases }}</span></p>
-          <p class="info-item"><span class="info-label">Allergies:</span> <span class="info-value">{{ patient.allergies }}</span></p>
-          <p class="info-item"><span class="info-label">Medications:</span> <span class="info-value">{{ patient.medications }}</span></p>
+          <p class="info-item"><span class="info-label">Diseases:</span><br /><span class="info-value">{{ patient.diseases }}</span></p>
+          <p class="info-item"><span class="info-label">Allergies:</span><br /><span class="info-value">{{ patient.allergies }}</span></p>
+          <p class="info-item"><span class="info-label">Medications:</span><br /><span class="info-value">{{ patient.medications }}</span></p>
         </div>
       </div>
 
